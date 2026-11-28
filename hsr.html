@@ -250,7 +250,7 @@
           .card-scene {
                position: relative;
                width: 220px;
-               height: 300px;
+               min-height: 300px;
                opacity: 0;
                perspective: 1200px;
           }
@@ -260,7 +260,7 @@
           .card-flip {
                position: relative;
                width: 100%;
-               height: 100%;
+               height: 300px;
                transform-style: preserve-3d;
           }
           .card-flip.flipping {
@@ -310,6 +310,24 @@
                color: #fff;
                background: linear-gradient(transparent, rgba(0,0,0, 0.9));
           }
+          .info-tab {
+               max-height: 0;
+               overflow: hidden;
+               transition: max-height 0.4s ease, padding 0.4s ease;
+               background: rgba(15,15,25,0.85);
+               border: 1px solid #f0c060;
+               border-top: none;
+               border-radius: 0 0 10px 10px;
+               margin-top: -2px;
+               text-align: center;
+               color: #fff;
+               font-size: 12px;
+               padding: 10px;
+          }
+          .info-tab.open {
+               max-height: 300px;
+               padding: 10px;
+          }
 
      </STYLE>
      </head>
@@ -330,8 +348,13 @@
                               <span class = " card-name" id = "cardName"></span>
                           </div>
                     </div>
+                      <div id = "cardInfo" class="info-tab">
+                      <p> CARD TYPE: <span id = "rarityText"></span> </p>
+                     <p><span id = "dateText"></span></p>
+                    </div>
                </div>
           </div>
+          
 
           <button class = "img-btn" id = "openPopout">
                <img src = "bag.png" alt = "bag">
@@ -382,31 +405,41 @@
           }
 
           const characters = [
-               { name: "Aventurine", img: "aventurine5.png", owned: false},
-               { name: "Dan heng", img: "danheng.png", owned: false},
-               { name: "Dan heng - 2", img: "danheng5.png", owned: false},
-               { name: "Dan heng - 3", img: "danhengdragon.png", owned: false},
-               { name: "Aha", img: "aha.png", owned: false},
-               { name: "Serval", img: "serval.png", owned: false},
-               { name: "herta", img: "herta.png", owned: false},
-               { name: "Herta - Five star", img: "herta5.png", owned: false},
-               { name: "Gepard", img: "gepard.png", owned: false},
-               { name: "Himeko Nova", img: "himekonova.png", owned: false},
-               { name: "Himeko", img: "himeko.png", owned: false},
-               { name: "March 7th", img: "march7.png", owned: false},
-               { name: "Evernight", img: "march7th5.png", owned: false},
+               { name: "Aventurine", img: "aventurine5.png", owned: false, rarity: "★★★★★", date: "AVENTURINE-WAVEFRONT"},
+               { name: "Dan heng", img: "danheng.png", owned: false, rarity: "★★★★✰", date: "DAN HENG"},
+               { name: "Dan heng - 2", img: "danheng5.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Permansor Terrae"},
+               { name: "Dan heng - 3", img: "danhengdragon.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Imbibitor Lunae"},
+               { name: "Aha", img: "aha.png", owned: false, rarity: "★★★★★★", date: "AHA - AEON"},
+               { name: "Serval", img: "serval.png", owned: false, rarity: "★★★★✰", date: "Serval"},
+               { name: "herta", img: "herta.png", owned: false, rarity: "★★★★✰", date: "Herta"},
+               { name: "Herta - Five star", img: "herta5.png", owned: false, rarity: "★★★★★", date: "THE herta"},
+               { name: "Gepard", img: "gepard.png", owned: false, rarity: "★★★★★", date: "Gepard"},
+               { name: "Himeko Nova", img: "himekonova.png", owned: false, rarity: "★★★★★", date: "Himeko • Nova"},
+               { name: "Himeko", img: "himeko.png", owned: false, rarity: "★★★★★", date: "Himeko"},
+               { name: "March 7th", img: "march7.png", owned: false, rarity: "★★★★✰", date: "March 7th"},
+               { name: "Evernight", img: "march7th5.png", owned: false, rarity: "★★★★★", date:"Evernight"},
           ];
+          const ownedNames = JSON.parse(localStorage.getItem("owned") || "[]");
+          characters.forEach(c => { 
+               if (ownedNames.includes(c.name)) c.owned = true;
+          });
 
           const grid = document.getElementById("charGrid");
-          characters.forEach((c)=> {
-               const card= document.createElement("div");
-               card.className= "char-card" + (c.owned ?"" : " locked");
-               card.innerHTML = `
+          function renderGrid() {
+               grid.innerHTML = "";
+               characters.forEach((c) => {
+                    const card = document.createElement("div");
+                    card.className = "char-card" + (c.owned ? "" : " locked");
+                    card.innerHTML =`
                    <img src="${c.img}" alt="${c.name}">
                    <span class="name">${c.name}</span>
-               `;
-               grid.appendChild(card);
-          });
+                   `;
+                   grid.appendChild(card);
+               });
+          }
+          renderGrid();
+
+    
           const pullStage = document.getElementById("pullStage");
           const crackFlash = document.getElementById("crackFlash");
           const pullBall = document.getElementById("pullBall");
@@ -422,6 +455,16 @@
                const picked = characters[Math.floor(Math.random() * characters.length)];
                cardImg.src = picked.img;
                cardName.textContent = picked.name;
+               document.getElementById("rarityText").textContent = picked.rarity;
+               document.getElementById("dateText").textContent = picked.date;
+               document.getElementById("cardInfo").classList.remove("open");
+               localStorage.setItem("lastPull", JSON.stringify(picked));
+               picked.owned = true;
+               if (!ownedNames.includes(picked.name)) {
+                    ownedNames.push(picked.name);
+                    localStorage.setItem("owned", JSON.stringify(ownedNames));
+               }
+               renderGrid();
 
                pullStage.classList.add("show");
                crackFlash.classList.remove("burst");
@@ -443,19 +486,34 @@
                     pullBall.classList.add("pop");
                },1150);
 
+
                setTimeout(() => {
                     pullStage.addEventListener("click", closePull, { once: true});
-          },2400);
-          }
+                },2400);
+               }
               function closePull() {
                pullStage.classList.remove("show");
                cardFlip.classList.remove("flipping");
                cardScene.classList.remove("show");
                pulling = false;
           }
-
           document.getElementById("capsule").addEventListener("click", startPull);
+          cardFlip.addEventListener("click", (e) => {
+               if (!pulling) return;
+               e.stopPropagation();
+               document.getElementById("cardInfo").classList.toggle("open");
+          });
 
+          function restoreLastPull() {
+               const savedPull = localStorage.getItem("lastPull");
+               if (!savedPull) return;
+               const p = JSON.parse(savedPull);
+               cardImg.src = p.img;
+               cardName.textContent = p.name;
+               document.getElementById("rarityText").textContent = p.rarity;
+               document.getElementById("dateText").textContent = p.date;
+          }
+          restoreLastPull();
      
      </script>
      </body>
