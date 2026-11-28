@@ -405,19 +405,19 @@
           }
 
           const characters = [
-               { name: "Aventurine", img: "aventurine5.png", owned: false, rarity: "★★★★★", date: "AVENTURINE-WAVEFRONT"},
-               { name: "Dan heng", img: "danheng.png", owned: false, rarity: "★★★★✰", date: "DAN HENG"},
-               { name: "Dan heng - 2", img: "danheng5.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Permansor Terrae"},
-               { name: "Dan heng - 3", img: "danhengdragon.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Imbibitor Lunae"},
-               { name: "Aha", img: "aha.png", owned: false, rarity: "★★★★★★", date: "AHA - AEON"},
-               { name: "Serval", img: "serval.png", owned: false, rarity: "★★★★✰", date: "Serval"},
-               { name: "herta", img: "herta.png", owned: false, rarity: "★★★★✰", date: "Herta"},
-               { name: "Herta - Five star", img: "herta5.png", owned: false, rarity: "★★★★★", date: "THE herta"},
-               { name: "Gepard", img: "gepard.png", owned: false, rarity: "★★★★★", date: "Gepard"},
-               { name: "Himeko Nova", img: "himekonova.png", owned: false, rarity: "★★★★★", date: "Himeko • Nova"},
-               { name: "Himeko", img: "himeko.png", owned: false, rarity: "★★★★★", date: "Himeko"},
-               { name: "March 7th", img: "march7.png", owned: false, rarity: "★★★★✰", date: "March 7th"},
-               { name: "Evernight", img: "march7th5.png", owned: false, rarity: "★★★★★", date:"Evernight"},
+               { name: "Aventurine", img: "aventurine5.png", owned: false, rarity: "★★★★★", date: "AVENTURINE-WAVEFRONT", weight: 100},
+               { name: "Dan heng", img: "danheng.png", owned: false, rarity: "★★★★✰", date: "DAN HENG", weight: 100},
+               { name: "Dan heng - 2", img: "danheng5.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Permansor Terrae", weight: 100},
+               { name: "Dan heng - 3", img: "danhengdragon.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Imbibitor Lunae", weight: 100},
+               { name: "Aha", img: "aha.png", owned: false, rarity: "★★★★★★", date: "AHA - AEON", weight: 2},
+               { name: "Serval", img: "serval.png", owned: false, rarity: "★★★★✰", date: "Serval", weight: 100},
+               { name: "herta", img: "herta.png", owned: false, rarity: "★★★★✰", date: "Herta", weight: 100},
+               { name: "Herta - Five star", img: "herta5.png", owned: false, rarity: "★★★★★", date: "THE herta", weight: 100},
+               { name: "Gepard", img: "gepard.png", owned: false, rarity: "★★★★★", date: "Gepard", weight: 100},
+               { name: "Himeko Nova", img: "himekonova.png", owned: false, rarity: "★★★★★", date: "Himeko • Nova", weight: 100},
+               { name: "Himeko", img: "himeko.png", owned: false, rarity: "★★★★★", date: "Himeko", weight: 100},
+               { name: "March 7th", img: "march7.png", owned: false, rarity: "★★★★✰", date: "March 7th", weight: 100},
+               { name: "Evernight", img: "march7th5.png", owned: false, rarity: "★★★★★", date:"Evernight", weight: 100},
           ];
           const ownedNames = JSON.parse(localStorage.getItem("owned") || "[]");
           characters.forEach(c => { 
@@ -452,7 +452,16 @@
           function startPull() {
                if (pulling) return;
                pulling = true;
-               const picked = characters[Math.floor(Math.random() * characters.length)];
+               const totalWeight = characters.reduce((sum, c) => sum + c.weight, 0);
+               let roll = Math.random() * totalWeight;
+               let picked = characters[characters.length - 1];
+               for (const c of characters) {
+                    roll -= c.weight;
+                    if (roll <= 0) {
+                         picked = c;
+                         break;
+                    }
+               }
                cardImg.src = picked.img;
                cardName.textContent = picked.name;
                document.getElementById("rarityText").textContent = picked.rarity;
