@@ -14,7 +14,6 @@
                     background-position: center;
                     background-attachment: fixed;
                     background-size: cover;
-                    font-size: 30px;
                }
                body::before {
                inset: 0;
@@ -23,10 +22,50 @@
                background: rgba(0,0,0,0.65);
                position: fixed;
                }
+               .char-panel {
+               position: fixed;
+               right: 20px;
+               top: 100px;
+               width: 200px;
+               padding: 14px;
+               background: rgba(15,15,25,0.6);
+               backdrop-filter: blur(10px);
+               border: 1px solid rgba(200, 170, 255, 0.25);
+               border-radius: 12px;
+               z-index: 5;
+               max-height: calc(100vh - 140px);
+               overflow-y: auto;
+                }
+               .char-panel::-webkit-scrollbar {
+               width: 6px;
+                }
+               .char-panel::-webkit-scrollbar-thumb {
+               background: rgba(200,170,255,0.35);
+               border-radius: 3px;
+              }    
+             .char-panel::-webkit-scroll-bar-track {
+                 background: transparent;
+             }
+             .char-grid {
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+               gap: 8px;
+             }
+             .char-card {
+               aspect-ratio: 3/4;
+               border-radius: 8px;
+               background: rgba(255,255,255,0.06);
+               border: 1px solid rgba(200,170,255,0.2);
+               display: fle
+             }
                
           </style>
      </head>
      <body>
           <h1> GENSHIN IMPACT </h1>
+          <aside class = "char-panel">
+               <h2 class ="panel-title">CHARACTERS</h2>
+               <div class = "char-grid" id = "charGrid"></div>
+          </aside>
      </body>
 </html>
