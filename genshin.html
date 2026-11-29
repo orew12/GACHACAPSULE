@@ -56,7 +56,16 @@
                border-radius: 8px;
                background: rgba(255,255,255,0.06);
                border: 1px solid rgba(200,170,255,0.2);
-               display: fle
+               display: flex;
+               align-items: flex-end;
+               justify-content: center;
+               font-size: 11px;
+               padding-bottom: 4px;
+               background-size: cover;
+               background-position: center;
+             }
+             .char-card-locked {
+               filter: grayscale(1) brightness(0.5);
              }
                
           </style>
@@ -67,5 +76,18 @@
                <h2 class ="panel-title">CHARACTERS</h2>
                <div class = "char-grid" id = "charGrid"></div>
           </aside>
+     <script>
+          const characters = [
+               {name: "Venti", img: "venti.png", rarity: "★★★★★", owned: true },
+               {name: "Zhongli", img: "zhongli.png", rarity: "★★★★★", owned: true },
+               {name: "Zhongli * True form", img: "zhongli god form.png", rarity: "★★★★★", owned: true },
+               {name: "Xiao", img: "xiao.png", rarity: "★★★★★", owned: true },
+               {name: "Venti * True form", img: "venti god form.png", rarity: "★★★★★", owned: true },
+               {name: "Raiden shogun * Ei", img: "ei.png", rarity: "★★★★★", owned: true },
+               {name: "Ei * True form", img: "ei god form.png", rarity: "★★★★★", owned: true },
+               {name: "Coloumbina", img: "coloumbina.png", rarity: "★★★★★", owned: true },
+          ];
+          const ownedNames = JSON.parse(localStorage.getItem("genshinOwned") || "[]");
+     </script>
      </body>
 </html>
