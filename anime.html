@@ -14,6 +14,7 @@
                     background-position: center;
                     background-attachment: fixed;
                     text-align: center;
+                    color: white;
 
                }
                .img-btn {
@@ -26,6 +27,9 @@
 
                .img-btn img {
                     width: 200px;
+                    height: auto;
+                    display: block;
+                    transition: transform 0.2s ease, filter 0.2s ease;
                }
                body::before {
                content: "";
@@ -34,6 +38,25 @@
                background: rgba(0,0,0,0.65);
                z-index: -1;
                }
+               .img-btn:hover img {
+               transform: scale(1.05);
+               filter: brightness(1.15);
+          }
+          .img-btn:active img {
+               transform: scale(0.97)
+          }
+          .anime-row {
+               display: flex;
+               gap: 18px;
+               justify-content: center;
+               overflow:visible;
+          }
+          .anime-row img {
+               transform: transition 0.3s ease;
+               width: 150px;
+               height: auto;
+               border: 5.5px solid white;
+          }
 
           </style>
      </head>
@@ -43,7 +66,7 @@
           <div class = "anime-row"> 
                <div class = "tbhk">
                     <a href = "tbhk.html" class = "img-btn">
-                         <img src = "tbhkcover.jpg">
+                         <img src = "tbhkcover.jpg" alt = "tbhk">
                     </a>
                </div>
           </div>
