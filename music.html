@@ -17,9 +17,65 @@
                font-family: "Indie flower", cursive;
 
           }
+          .img-btn {
+               display: inline-block;
+               border: white;
+               background: none;
+               cursor: pointer;
+
+          }
+
+          .img-btn img {
+              width: 200px;
+              height: auto;
+             display: block;
+             transition: transform 0.2s ease, filter 0.2s ease;
+           }
+          body::before {
+               content: "";
+               position: fixed;
+               inset: 0;
+               background: rgba(0,0,0,0.65);
+               z-index: -1;
+          }
+          .img-btn:hover img {
+               transform: scale(1.05);
+               filter: brightness(1.15);
+          }
+          .img-btn:active img {
+               transform: scale(0.97)
+          }
+          .music-row {
+               display: flex;
+               gap: 18px;
+               justify-content: center;
+               overflow:visible;
+          }
+          .music-row img {
+               transform: transition 0.3s ease;
+               width: 150px;
+               height: auto;
+               border: 5.5px solid white;
+          }
      </style>
      </head>
      <body>
           <h1> MUSIC SECTION </h1>
+          <div class = "music-row">
+               <div class = "aespa">
+                    <a href = "aespa.html" class = "img-btn">
+                    <img src = "aespa.jpg" alt = "aespa">
+                    </a>
+               </div>
+          <div class = "taylor">
+               <a href = "taylor" class = "img-btn">
+               <img src = "taylorswift.jpg" alt = "taylor">
+               </a>  
+          </div>
+          <div class = "the weeknd">
+               <a href = "weeknd.html" class = "img-btn">
+                    <img src = "the weeknd.jpg" alt = "the weeknd">
+               </a>
+          </div>
      </body>
 </html>
