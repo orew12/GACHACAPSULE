@@ -1,0 +1,53 @@
+<!DOCTYPE HTML>
+<html>
+           <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Indie+Flower&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+     <head> 
+          <title> AESPA </title>
+          <style>
+               body {
+                    font-family: "Indie Flower", cursive;
+                    font-size: 21px;
+                    background-image: url("images/aespa wallpaper.jpg");
+                    color: white;
+                    text-align: center;
+                    background-attachment: fixed;
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: cover;
+               }
+               body::before {
+                    inset: 0;
+                    background-color: rgba(0,0,0,0.65);
+                    z-index: -1;
+                    content: "";
+                    position: fixed;
+               }
+               .album-cards {
+               position: fixed;
+               left: 20px;
+               top: 100px;
+               width: 200px;
+               padding: 14px;
+               background: rgba(15,15,25,0.6);
+               backdrop-filter: blur(10px);
+               border: 1px solid rgba(200, 170, 255, 0.25);
+               border-radius: 12px;
+               z-index: 5;
+               max-height: calc(100vh - 140px);
+               overflow-y: auto;
+                }
+          </style>
+     </head>
+     <body>
+          <h1> AESPA </h1>
+          <aisde class = "album-cards">
+               <h2 class = "panel-title"> CARDS </h2>
+               <div class = "card-grid" id = "cardGrid">
+               </div>
+          </aisde>
+          <script>
+
+          </script>
+     </body>
+</html>
