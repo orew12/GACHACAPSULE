@@ -3,13 +3,14 @@
       <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Indie+Flower&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
      <head>
+          <link rel = "icon" type = "images/jpg" href = "images/genshinimage.jpg">
           <title> GENSHIN IMPACT </title>
           <style>
                body {
                     font-family: "Indie Flower", cursive;
                     color: white;
                     text-align: center;
-                    background-image: url("twins.jpg");
+                    background-image: url("images/twins.jpg");
                     background-repeat: no-repeat;
                     background-position: center;
                     background-attachment: fixed;
@@ -64,7 +65,7 @@
                background-size: cover;
                background-position: center;
              }
-             .char-card-locked {
+             .char-card.locked {
                filter: grayscale(1) brightness(0.5);
              }
                
@@ -78,16 +79,32 @@
           </aside>
      <script>
           const characters = [
-               {name: "Venti", img: "venti.png", rarity: "★★★★★", owned: true },
-               {name: "Zhongli", img: "zhongli.png", rarity: "★★★★★", owned: true },
-               {name: "Zhongli * True form", img: "zhongli god form.png", rarity: "★★★★★", owned: true },
-               {name: "Xiao", img: "xiao.png", rarity: "★★★★★", owned: true },
-               {name: "Venti * True form", img: "venti god form.png", rarity: "★★★★★", owned: true },
-               {name: "Raiden shogun * Ei", img: "ei.png", rarity: "★★★★★", owned: true },
-               {name: "Ei * True form", img: "ei god form.png", rarity: "★★★★★", owned: true },
-               {name: "Coloumbina", img: "coloumbina.png", rarity: "★★★★★", owned: true },
+               {name: "Venti", img: "images/venti.png", rarity: "★★★★★", owned: false },
+               {name: "Zhongli", img: "images/zhongli.png", rarity: "★★★★★", owned: false },
+               {name: "Zhongli * True form", img: "images/zhongli god form.png", rarity: "★★★★★", owned: false },
+               {name: "Xiao", img: "images/xiao.png", rarity: "★★★★★", owned: false },
+               {name: "Venti * True form", img: "images/venti god form.png", rarity: "★★★★★", owned: false },
+               {name: "Raiden shogun * Ei", img: "images/ei.png", rarity: "★★★★★", owned: false },
+               {name: "Ei * True form", img: "images/ei god form.png", rarity: "★★★★★", owned: false },
+               {name: "Coloumbina", img: "images/coloumbina.png", rarity: "★★★★★", owned: false },
           ];
+
           const ownedNames = JSON.parse(localStorage.getItem("genshinOwned") || "[]");
+          characters.forEach(c => {
+               if (ownedNames.includes(c.name)) c.owned = true;
+          });
+          const grid = document.getElementById("charGrid");
+          function renderGrid() {
+               grid.innerHTML = "";
+               characters.forEach(c => {
+                    const card = document.createElement("div");
+                    card.className = "char-card" + (c.owned ? "" : " locked");
+                    card.style.backgroundImage = `url("${c.img}")`;
+                    card.textContent = c.owned ? c.name : "locked";
+                    grid.appendChild(card);
+               });
+          }
+          renderGrid();
      </script>
      </body>
 </html>

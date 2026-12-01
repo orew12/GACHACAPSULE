@@ -1,6 +1,7 @@
 <!DOCTYPE HTML>
 <html>
      <head>
+          <link rel = "icon" type = "images/"
           <title> HONKAI STAR RAIL </title>
      <STYLE>
           .img-btn {
@@ -52,12 +53,14 @@
                line-height: 1;
           }
           body {
-               background-image: url("hsrbg.jpg");
+               background-image: url("images/hsrbg.jpg");
                font-family: "Indie Flower", cursive;
                background-repeat: no-repeat;
                background-size: cover;
                background-position: center;
                background-attachment: fixed;
+               COLOR: white;
+               text-align: center;
           }
           body::before {
                inset: 0;
@@ -283,7 +286,7 @@
           .card-back {
                background: linear-gradient(135deg, #2a1b4a, #6d4bb0);
                border: 2px solid #f0c060;
-               background-image: url("backcoverhsr.jpg");
+               background-image: url("images/backcoverhsr.jpg");
                background-size: cover;
                background-position: center;
           }
@@ -332,8 +335,9 @@
      </STYLE>
      </head>
      <body>
+          <h1> HONKAI STAR RAIL </h1>
           <div class = "CAPSULE">
-               <img src = "machine.png" id = "capsule" alt = "hsrcapsule">
+               <img src = "images/machine.png" id = "capsule" alt = "hsrcapsule">
           </div>
 
           <div class = "pull-stage" id = "pullStage">
@@ -357,7 +361,7 @@
           
 
           <button class = "img-btn" id = "openPopout">
-               <img src = "bag.png" alt = "bag">
+               <img src = "images/bag.png" alt = "bag">
           </button>
 
           <div class = "popout" id = "popout">
@@ -366,12 +370,12 @@
                     <h3> BAG </h3>
                     <p> BACKGROUNDS </p>
                    <div class = "background-bag">
-                    <img src="amphorous.jpg" data-bg="amphorous.jpg" alt="amphorous">
-                    <img src="beblog.jpg" data-bg="beblog.jpg" alt="beblog">
-                    <img src="The Xianzhou Luofu.jpg" data-bg="The Xianzhou Luofu.jpg" alt="The Xianzhou Luofu">
-                    <img src="penacony.jpg" data-bg="penacony.jpg" alt="penacony">
-                    <img src="hertastation.jpg" data-bg="hertastation.jpg" alt="hertastation">
-                    <img src="Planarcadia.jpg" data-bg="Planarcadia.jpg" alt="Planarcadia">
+                    <img src="images/amphorous.jpg" data-bg="images/amphorous.jpg" alt="amphorous">
+                    <img src="images/beblog.jpg" data-bg="images/beblog.jpg" alt="beblog">
+                    <img src="images/The Xianzhou Luofu.jpg" data-bg="images/The Xianzhou Luofu.jpg" alt="The Xianzhou Luofu">
+                    <img src="images/penacony.jpg" data-bg="images/penacony.jpg" alt="penacony">
+                    <img src="images/hertastation.jpg" data-bg="images/hertastation.jpg" alt="hertastation">
+                    <img src="images/Planarcadia.jpg" data-bg="images/Planarcadia.jpg" alt="Planarcadia">
                     </div>
                </div>
           </div>
@@ -405,19 +409,19 @@
           }
 
           const characters = [
-               { name: "Aventurine", img: "aventurine5.png", owned: false, rarity: "★★★★★", date: "AVENTURINE-WAVEFRONT", weight: 100},
-               { name: "Dan heng", img: "danheng.png", owned: false, rarity: "★★★★✰", date: "DAN HENG", weight: 100},
-               { name: "Dan heng - 2", img: "danheng5.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Permansor Terrae", weight: 100},
-               { name: "Dan heng - 3", img: "danhengdragon.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Imbibitor Lunae", weight: 100},
-               { name: "Aha", img: "aha.png", owned: false, rarity: "★★★★★★", date: "AHA - AEON", weight: 2},
-               { name: "Serval", img: "serval.png", owned: false, rarity: "★★★★✰", date: "Serval", weight: 100},
-               { name: "herta", img: "herta.png", owned: false, rarity: "★★★★✰", date: "Herta", weight: 100},
-               { name: "Herta - Five star", img: "herta5.png", owned: false, rarity: "★★★★★", date: "THE herta", weight: 100},
-               { name: "Gepard", img: "gepard.png", owned: false, rarity: "★★★★★", date: "Gepard", weight: 100},
-               { name: "Himeko Nova", img: "himekonova.png", owned: false, rarity: "★★★★★", date: "Himeko • Nova", weight: 100},
-               { name: "Himeko", img: "himeko.png", owned: false, rarity: "★★★★★", date: "Himeko", weight: 100},
-               { name: "March 7th", img: "march7.png", owned: false, rarity: "★★★★✰", date: "March 7th", weight: 100},
-               { name: "Evernight", img: "march7th5.png", owned: false, rarity: "★★★★★", date:"Evernight", weight: 100},
+               { name: "Aventurine", img: "images/aventurine5.png", owned: false, rarity: "★★★★★", date: "AVENTURINE-WAVEFRONT", weight: 100},
+               { name: "Dan heng", img: "images/danheng.png", owned: false, rarity: "★★★★✰", date: "DAN HENG", weight: 100},
+               { name: "Dan heng - 2", img: "images/danheng5.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Permansor Terrae", weight: 100},
+               { name: "Dan heng - 3", img: "images/danhengdragon.png", owned: false, rarity: "★★★★★", date: "Dan Heng • Imbibitor Lunae", weight: 100},
+               { name: "Aha", img: "images/aha.png", owned: false, rarity: "★★★★★★", date: "AHA - AEON", weight: 2},
+               { name: "Serval", img: "images/serval.png", owned: false, rarity: "★★★★✰", date: "Serval", weight: 100},
+               { name: "herta", img: "images/herta.png", owned: false, rarity: "★★★★✰", date: "Herta", weight: 100},
+               { name: "Herta - Five star", img: "images/herta5.png", owned: false, rarity: "★★★★★", date: "THE herta", weight: 100},
+               { name: "Gepard", img: "images/gepard.png", owned: false, rarity: "★★★★★", date: "Gepard", weight: 100},
+               { name: "Himeko Nova", img: "images/himekonova.png", owned: false, rarity: "★★★★★", date: "Himeko • Nova", weight: 100},
+               { name: "Himeko", img: "images/himeko.png", owned: false, rarity: "★★★★★", date: "Himeko", weight: 100},
+               { name: "March 7th", img: "images/march7.png", owned: false, rarity: "★★★★✰", date: "March 7th", weight: 100},
+               { name: "Evernight", img: "images/march7th5.png", owned: false, rarity: "★★★★★", date:"Evernight", weight: 100},
           ];
           const ownedNames = JSON.parse(localStorage.getItem("owned") || "[]");
           characters.forEach(c => { 
