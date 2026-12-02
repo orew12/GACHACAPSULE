@@ -1,0 +1,50 @@
+<!DOCTYPE HTML>
+<html>
+               <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Indie+Flower&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+     <head>
+          <title> THE WEEKEND </title>
+          <style>
+               body {
+                font-family: "Indie Flower", cursive;
+                background-image: url("images/weekend.jpg");
+                background-position:center;
+                background-size: cover;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+                color: white;
+                text-align: center;
+               }
+               body::before {
+                    z-index: -1;
+                    background: rgba(0,0,0,0.65);
+                    inset: 0;
+                    content: "";
+                    position: fixed;
+               }
+               .album-cards {
+                    left: 20px;
+                    top: 100px;
+                    width: 200px;
+                    height: auto;
+                    padding: 14px;
+                    background: rgba(32, 10, 14, 0.72);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(210, 45, 55, 0.35);
+                    border-radius: 12px;
+                    z-index: 5;
+                    max-height: calc(100vh - 140px);
+                    overflow-y: auto;
+                    position: fixed;
+               }
+          </style>
+     </head>
+     <body>
+          <h1> THE WEEKEND </h1>
+          <aside class = "album-cards">
+          <h2 class = "panel-title"> CARDS </h2>
+          <div class = "card-grid" id = "charGrid">
+          </div> 
+          </aside>
+     </body>
+</html>

@@ -12,10 +12,36 @@
                     background-color: black;
                     color: white;
                     text-align: center;
+                    background-image: url("images/taylorbg.jpg");
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-size: cover;
+                    background-attachment: fixed;
                }
+               .album-cards {
+                    position: fixed;
+                    right: 20px;
+                    top:100px;
+                    width: 200px;
+                    height: auto;
+                    padding: 14px;
+                    background: rgba(30, 24, 20, 0.72);
+                    backdrop-filter: blur(10px);
+                    border: 1px solid rgba(245, 210, 170, 0.25);
+                    border-radius: 12px;
+                    z-index: 5;
+                    max-height: calc(100vh - 140px);
+                    overflow-y: auto;
+                }
+               
           </style>
      </head>
      <body>
           <h1> TAYLOR SWIFT </h1>
+          <aside class = "album-cards">
+          <h2 class = "panel-title"> CARDS </h2>
+          <div class = "card-grid" id = "charGrid">
+          </div> 
+          </aside>
      </body>
 </html>
