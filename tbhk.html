@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+      <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Indie+Flower&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+
+     <head>
+     <link rel = "icon" type = "images/jpg" href = "images/tbhkcover.jpg">
+          <title> TBHK </title>
+          <style>
+               body {
+                    font-family: "Indie Flower", cursive;
+                    color: white;
+                    text-align: center;
+                    background-image: url("images/tbhk cover.jpg");
+                    background-repeat: no-repeat;
+                    background-position: center;
+                    background-attachment: fixed;
+                    background-size: cover;
+               }
+               body::before {
+               inset: 0;
+               z-index: -1;
+               content: "";
+               background: rgba(0,0,0,0.65);
+               position: fixed;
+               }
+               .char-panel {
+               position: fixed;
+               right: 20px;
+               top: 100px;
+               width: 200px;
+               padding: 14px;
+               background: rgba(38, 18, 12, 0.65);
+               backdrop-filter: blur(10px);
+               border: 1px solid rgba(200, 170, 255, 0.25);
+               border-radius: 12px;
+               z-index: 5;
+               max-height: calc(100vh - 140px);
+               overflow-y: auto;
+                }
+               .char-panel::-webkit-scrollbar {
+               width: 6px;
+                }
+               .char-panel::-webkit-scrollbar-thumb {
+               background: rgba(245, 165, 95, 0.35);
+               border-radius: 3px;
+              }    
+             .char-panel::-webkit-scroll-bar-track {
+                 background: transparent;
+             }
+             .char-grid {
+               display: grid;
+               grid-template-columns: 1fr 1fr;
+               gap: 8px;
+             }
+             .char-card {
+               aspect-ratio: 3/4;
+               border-radius: 8px;
+               background: rgba(255,255,255,0.06);
+               border: 1px solid rgba(200,170,255,0.2);
+               display: flex;
+               align-items: flex-end;
+               justify-content: center;
+               font-size: 11px;
+               padding-bottom: 4px;
+               background-size: cover;
+               background-position: center;
+             }
+             .char-card.locked {
+               filter: grayscale(1) brightness(0.5);
+             }
+             #capsule {
+               width: 500px;
+               height: auto;
+               cursor: pointer;
+               transition: transform 0.3s ease;
+             }
+             #capsule:hover {
+               transform: scale(1.06);
+             }
+             .wish-overlay{
+               position: fixed;
+               inset: 0;
+               background: rgba(0,0,0,0.85);
+               display: none;
+               justify-content: center;
+               align-items: center;
+               z-index: 20;
+             }
+             .flip-card {
+               width: 240px;
+               height: 340px;
+               perspective: 1000px;
+             }
+             .flip-card-inner {
+               width: 100%;
+               height: 100%;
+               position: relative;
+               transform-style: preserve-3d;
+               transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+             }
+             .flip-card-inner.flipped {
+               transform: rotateY(180deg);
+             }
+             .card-back, .card-front {
+               position: absolute;
+               inset: 0;
+               backface-visibility: hidden;
+               border-radius: 16px;
+               background-size: cover;
+               background-position: center;
+             }
+             .card-back {
+               background-image: url("images/tbhkbackcover.jpg");
+             }
+             .card-front {
+               transform: rotateY(180deg);
+             }
+             @keyframes shake {
+               0%, 100% {
+                    transform: rotate(0deg) scale (1.06); 
+               }
+               20% {
+                    transform: rotate(-8deg) scale(1.08);
+               }
+               40% {
+                    transform: rotate(8deg) scale(1.08);
+               }
+               60% {
+                    transform: rotate(-6deg) scale(1.08);
+               }
+               80% {
+                    transform: rotate(-6deg) scale(1.08);
+               }
+             }
+             .shaking {
+               animation: shake 0.3s ease-in-out;
+             }
+             .glow-5star {
+              box-shadow: 0 0 25px #ffd700, 0 0 50px rgba(255, 185, 0, 0.8);
+              }
+          </style>
+     </head>
+     <body>
+          <h1> TOILET BOUND HANAKO-KHAN </h1>
+          <div class = "capsule">
+               <img src = "images/machine.png" id = "capsule" alt = "tbhkcapsule">
+          </div>
+          <aside class = "char-panel">
+               <h2 class ="panel-title">CHARACTERS</h2>
+               <div class = "char-grid" id = "charGrid"></div>
+          </aside>
+          <div class="wish-overlay" id="wishOverlay">
+             <div class="flip-card" id="flipCard">
+                 <div class="flip-card-inner" id="flipCardInner">
+               <div class="card-back" id="cardBack"></div>
+               <div class="card-front" id="cardFront"></div>
+                 </div>
+                 </div>
+             </div>
+     <script>
+          const characters = [
+               {name: "Nene & Aoi", img: "images/nene and aoi.png", rarity: "★★★★★", owned: false, weight: 2 },
+               {name: "Kov", img: "images/kov.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Nene", img: "images/nene.png", rarity: "★★★★", owned: false, weight: 100},
+               {name: "Hanako", img: "images/hanako.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Akane", img: "images/akane.png", rarity: "★★★★", owned: false, weight: 100},
+               {name: "Mitsuba", img: "images/mitsuba.png", rarity: "★★★★", owned: false,  weight: 100 },
+               {name: "The trio", img: "images/triotbhk.png", rarity: "★★★★★★", owned: false, weight: 2 },
+          ];
+
+          const ownedNames = JSON.parse(localStorage.getItem("genshinOwned") || "[]");
+          characters.forEach(c => {
+               if (ownedNames.includes(c.name)) c.owned = true;
+          });
+          const grid = document.getElementById("charGrid");
+          function renderGrid() {
+               grid.innerHTML = "";
+               characters.forEach(c => {
+                    const card = document.createElement("div");
+                    card.className = "char-card" + (c.owned ? "" : " locked");
+                    card.style.backgroundImage = `url("${c.img}")`;
+                    card.textContent = c.owned ? c.name : "locked";
+                    grid.appendChild(card);
+               });
+          }
+          renderGrid();
+
+          const capsule = document.getElementById("capsule");
+          const wishOverlay = document.getElementById("wishOverlay");
+          const flipCardInner = document.getElementById("flipCardInner");
+          const cardFront = document.getElementById("cardFront");
+          let step = "closed";
+          let currentPulled = null;
+
+          function pickCharacter() {
+               let totalWeight = 0;
+               characters.forEach(c => {
+                    totalWeight += c.weight;
+              });
+          let random = Math.random() * totalWeight;
+          for (const c of characters) {
+               random -= c.weight;
+               if (random <= 0) {
+                    return c;
+               }
+          }
+          }
+          function unlockCharacter(pulled) {
+               pulled.owned = true;
+               const updatedOwned = characters.filter(c => c.owned).map(c => c.name);
+               localStorage.setItem("genshinOwned", JSON.stringify(updatedOwned));
+               renderGrid();
+          }
+
+                    capsule.addEventListener("click", () => {
+               if (step !== "closed") return;
+               step = "shaking";
+               flipCardInner.classList.remove("flipped", "glow-5star", "glow-6star");
+               capsule.classList.add("shaking");
+
+               setTimeout(() => {
+                    capsule.classList.remove("shaking");
+                    currentPulled = pickCharacter();
+
+                    const glowClass = currentPulled.rarity === "★★★★★★" ? "glow-6star" : "glow-5star";
+                    flipCardInner.classList.add(glowClass);
+
+                    cardFront.style.backgroundImage = `url("${currentPulled.img}")`;
+                    cardFront.innerHTML = `<div style="background: rgba(0,0,0,0.65); padding: 8px; border-radius: 0 0 16px 16px;"><div>${currentPulled.name}</div><div>${currentPulled.rarity}</div></div>`;
+                    wishOverlay.style.display = "flex";
+                    step = "facedown";
+               }, 300);
+          });
+
+          wishOverlay.addEventListener("click", () => {
+               if (step === "facedown") {
+                    flipCardInner.classList.add("flipped");
+                    unlockCharacter(currentPulled);
+                    step = "revealed";
+               } else if (step === "revealed") {
+                    wishOverlay.style.display = "none";
+                    step = "closed";
+               }
+          });
+
+     </script>
+     </body>
+</html>
