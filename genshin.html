@@ -168,6 +168,50 @@
           const flipCardInner = document.getElementById("flipCardInner");
           const cardFront = document.getElementById("cardFront");
           let canClose = false;
+
+          function pickCharacter() {
+               let totalWeight = 0;
+               characters.forEach(c => {
+                    totalWeight += c.weight;
+              });
+          let random = Math.random() * totalWeight;
+          for (const c of characters) {
+               random -= c.weight;
+               if (random <= 0) {
+                    return c;
+               }
+          }
+          }
+          function unlockCharacter(pulled) {
+               pulled.owned = true;
+               const updatedOwned = characters.filter(c => c.owned).map(c => c.name);
+               localStorage.setItem("genshinOwned", JSON.stringify(updatedOwned));
+               renderGrid();
+          }
+
+          capsule.addEventListener("click", () => {
+               canClose = false;
+               flipCardInner.classList.remove("flipped");
+
+               const pulled = pickCharacter();
+               cardFront.style.backgroundImage = `url("${pulled.img}")`;
+               cardFront.innerHTML = `<div style="background: rgba(0,0,0,0.65); padding: 8px; border-radius: 0 0 16px 16px;"><div>${pulled.name}</div><div>${pulled.rarity}</div></div>`;
+               wishOverlay.style.display = "flex";
+
+               setTimeout(() => {
+                    flipCardInner.classlist.add("flipped");
+               }, 600);
+               setTimeout(() => {
+                    unlockCharacter(pulled);
+                    canClose = true;
+               }, 1400);
+          });
+
+          wishOverlay.addEventListener("click", () => {
+               if (canClose) {
+                    wishOverlay.style.display = "none";
+               }
+          })
      </script>
      </body>
 </html>
