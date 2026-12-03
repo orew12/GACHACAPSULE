@@ -62,8 +62,9 @@
                justify-content: center;
                font-size: 11px;
                padding-bottom: 4px;
-               background-size: cover;
+               background-size: contain;
                background-position: center;
+               background-repeat: no-repeat;
              }
              .char-card.locked {
                filter: grayscale(1) brightness(0.5);
@@ -87,8 +88,8 @@
                z-index: 20;
              }
              .flip-card {
-               width: 240px;
-               height: 340px;
+               width: 195px;
+               height: 350px;
                perspective: 1000px;
              }
              .flip-card-inner {
@@ -106,18 +107,24 @@
                inset: 0;
                backface-visibility: hidden;
                border-radius: 16px;
-               background-size: cover;
                background-position: center;
+               background-repeat: no-repeat;
              }
              .card-back {
                background-image: url("images/tbhkbackcover.jpg");
+               background-size: cover;
              }
              .card-front {
                transform: rotateY(180deg);
+               display: flex;
+               flex-direction: column;
+               justify-content: flex-end;
+               background-color: #1c0e0b;
+               background-size: contain;
              }
              @keyframes shake {
                0%, 100% {
-                    transform: rotate(0deg) scale (1.06); 
+                    transform: rotate(0deg) scale(1.06); 
                }
                20% {
                     transform: rotate(-8deg) scale(1.08);
@@ -135,13 +142,16 @@
              .shaking {
                animation: shake 0.3s ease-in-out;
              }
+             .glow-4star {
+               box-shadow: 0 0 25px #ffd700, 0 0 50px rgba(255, 185, 0, 0.8);
+             }
              .glow-5star {
-              box-shadow: 0 0 25px #ffd700, 0 0 50px rgba(255, 185, 0, 0.8);
+              box-shadow: 0 0 30px #ff0080, 0 0 55px #00ffff, 0 0 75px #ffd700;
               }
           </style>
      </head>
      <body>
-          <h1> TOILET BOUND HANAKO-KHAN </h1>
+          <h1> TOILET BOUND HANAKO-KUN </h1>
           <div class = "capsule">
                <img src = "images/machine.png" id = "capsule" alt = "tbhkcapsule">
           </div>
@@ -160,7 +170,7 @@
      <script>
           const characters = [
                {name: "Nene & Aoi", img: "images/nene and aoi.png", rarity: "★★★★★", owned: false, weight: 2 },
-               {name: "Kov", img: "images/kov.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Kou    ", img: "images/kov.png", rarity: "★★★★", owned: false, weight: 100 },
                {name: "Nene", img: "images/nene.png", rarity: "★★★★", owned: false, weight: 100},
                {name: "Hanako", img: "images/hanako.png", rarity: "★★★★", owned: false, weight: 100 },
                {name: "Akane", img: "images/akane.png", rarity: "★★★★", owned: false, weight: 100},
@@ -168,7 +178,7 @@
                {name: "The trio", img: "images/triotbhk.png", rarity: "★★★★★★", owned: false, weight: 2 },
           ];
 
-          const ownedNames = JSON.parse(localStorage.getItem("genshinOwned") || "[]");
+          const ownedNames = JSON.parse(localStorage.getItem("tbhkOwned") || "[]");
           characters.forEach(c => {
                if (ownedNames.includes(c.name)) c.owned = true;
           });
@@ -208,7 +218,7 @@
           function unlockCharacter(pulled) {
                pulled.owned = true;
                const updatedOwned = characters.filter(c => c.owned).map(c => c.name);
-               localStorage.setItem("genshinOwned", JSON.stringify(updatedOwned));
+               localStorage.setItem("tbhkOwned", JSON.stringify(updatedOwned));
                renderGrid();
           }
 
@@ -222,7 +232,7 @@
                     capsule.classList.remove("shaking");
                     currentPulled = pickCharacter();
 
-                    const glowClass = currentPulled.rarity === "★★★★★★" ? "glow-6star" : "glow-5star";
+                    const glowClass = currentPulled.rarity === "★★★★★★" ? "glow-5star" : "glow-4star";
                     flipCardInner.classList.add(glowClass);
 
                     cardFront.style.backgroundImage = `url("${currentPulled.img}")`;
