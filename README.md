@@ -6,6 +6,7 @@
 -> Anime
 -> Game
 -> MUSIC 
+
 <img width="917" height="466" alt="Screenshot 2026-12-04 193320" src="https://github.com/user-attachments/assets/d250a28d-d10b-470a-98a6-275cddf4bab9" />
 
 ## WHAT WAS THE LANGUAGE?
