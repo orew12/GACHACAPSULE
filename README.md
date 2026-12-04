@@ -12,7 +12,8 @@
 ## WHAT WAS THE LANGUAGE?
 -> HTML + CSS + JAVASCRIPT.
 
-<img width="920" height="464" alt="Screenshot 2026-12-04 193343" src="https://github.com/user-attachments/assets/7949c749-bddf-475d-82c1-bae4b71cc150" />
+<img width="1920" height="1080" alt="Screenshot (2030)" src="https://github.com/user-attachments/assets/9561f6a3-f142-47ce-ab87-5a6873356aa9" />
+
 
 ## HOW TO RUN IT?
 -> CLICK ON THE LINK AND START PLAYING IT. 
