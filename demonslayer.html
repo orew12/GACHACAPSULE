@@ -3,14 +3,14 @@
       <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Indie+Flower&family=Shantell+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
 
      <head>
-     <link rel = "icon" type = "images/jpg" href = "images/tbhkcover.jpg">
-          <title> TBHK </title>
+     <link rel = "icon" type = "images/jpg" href = "images/demonslayer.jpg">
+          <title> DEMON SLAYER </title>
           <style>
                body {
                     font-family: "Indie Flower", cursive;
                     color: white;
                     text-align: center;
-                    background-image: url("images/tbhk cover.jpg");
+                    background-image: url("images/hashirabg.jpg");
                     background-repeat: no-repeat;
                     background-position: center;
                     background-attachment: fixed;
@@ -111,7 +111,7 @@
                background-repeat: no-repeat;
              }
              .card-back {
-               background-image: url("images/tbhkbackcover.jpg");
+               background-image: url("images/demonslayercover.jpg");
                background-size: cover;
              }
              .card-front {
@@ -151,12 +151,12 @@
           </style>
      </head>
      <body>
-          <h1> TOILET BOUND HANAKO-KUN </h1>
+          <h1> DEMON SLAYER </h1>
           <div class = "capsule">
-               <img src = "images/machine.png" id = "capsule" alt = "tbhkcapsule">
+               <img src = "images/machine.png" id = "capsule" alt = "demonslayercapsule">
           </div>
           <aside class = "char-panel">
-               <h2 class ="panel-title">CHARACTERS</h2>
+               <h2 class ="panel-title">CARDS</h2>
                <div class = "char-grid" id = "charGrid"></div>
           </aside>
           <div class="wish-overlay" id="wishOverlay">
@@ -169,15 +169,23 @@
              </div>
      <script>
           const characters = [
-               {name: "Nene & Aoi", img: "images/nene and aoi.png", rarity: "★★★★★", owned: false, weight: 2 },
-               {name: "Kou    ", img: "images/kov.png", rarity: "★★★★", owned: false, weight: 100 },
-               {name: "Nene", img: "images/nene.png", rarity: "★★★★", owned: false, weight: 100},
-               {name: "Hanako", img: "images/hanako.png", rarity: "★★★★", owned: false, weight: 100 },
-               {name: "Akane", img: "images/akane.png", rarity: "★★★★", owned: false, weight: 100},
-               {name: "Mitsuba", img: "images/mitsuba.png", rarity: "★★★★", owned: false,  weight: 100 },
-               {name: "The trio", img: "images/triotbhk.png", rarity: "★★★★★★", owned: false, weight: 2 },
-          ];
-
+               {name: "The trio", img: "images/demonslayertrio.png", rarity: "★★★★★", owned: false, weight: 2 },
+               {name: "Giyu", img: "images/giyuu.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Gyomei", img: "images/Gyomei.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "The Hashiras", img: "images/hashiras.png", rarity: "★★★★★", owned: false, weight: 2 },
+               {name: "Obanai", img: "images/obanai.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Insouke", img: "images/Insouke.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Muichiro" , img: "images/michirou.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Mitsuri" , img: "images/mitsuri.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Nezuko" , img: "images/nezuko.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Rengokou" , img: "images/rengkouou.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Sanemi" , img: "images/sanamei.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Shinobu" , img: "images/Shinbou.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Tanjirou" , img: "images/tanjirou.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Tengen" , img: "images/tanka.png", rarity: "★★★★", owned: false, weight: 100 },
+               {name: "Zenitsu" , img: "images/zenitsue.png", rarity: "★★★★", owned: false, weight: 100 },
+               
+     ];
           const ownedNames = JSON.parse(localStorage.getItem("tbhkOwned") || "[]");
           characters.forEach(c => {
                if (ownedNames.includes(c.name)) c.owned = true;
